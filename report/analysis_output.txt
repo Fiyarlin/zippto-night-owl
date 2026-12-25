@@ -1,0 +1,145 @@
+
+== UNIT ECONOMICS (per order, since launch)
+                 n     gmv  discount  delivery_fee  net_revenue  rider_cost  packaging    cm0     cm  refund
+band                                                                                                        
+00-04 night  29343  475.08     10.84         11.58       113.71        58.0        7.0  48.71 -21.52   12.92
+06-10        14529  573.72     11.67         15.00       138.65        34.0        7.0  97.65  97.65   11.02
+10-14        31949  576.99     11.69         15.00       139.37        34.0        7.0  98.37  98.37   10.72
+14-18        33701  575.63     11.70         15.00       139.07        34.0        7.0  98.07  98.07   10.06
+18-22        49548  574.40     11.78         15.00       138.77        34.0        7.0  97.77  97.77   10.22
+22-24        14656  575.48     11.74         15.00       139.02        42.0        7.0  90.02  90.02   10.63 
+
+                        n     gmv  discount  delivery_fee  net_revenue  rider_cost  packaging    cm0     cm  refund
+city      is_night                                                                                                 
+Bengaluru False     48679  574.42     11.70         15.00       138.80       34.81        7.0  96.98  96.98   10.50
+          True      10070  477.32     10.74         11.75       114.39       58.00        7.0  49.39  -1.77   13.29
+Gurugram  False     25770  577.50     11.88         15.00       139.44       34.81        7.0  97.63  97.63   10.35
+          True       5239  471.39     10.92         11.38       112.68       58.00        7.0  47.68 -50.65   12.88
+Hyderabad False     25581  575.15     11.80         15.00       138.94       34.80        7.0  97.14  97.14   10.12
+          True       5061  478.21     11.08         11.89       114.65       58.00        7.0  49.65 -52.14   11.50
+Mumbai    False     44353  575.08     11.62         15.00       138.96       34.82        7.0  97.14  97.14   10.52
+          True       8973  472.94     10.77         11.33       113.01       58.00        7.0  48.01  -9.41   13.32 
+
+               n     gmv  discount  delivery_fee  net_revenue  rider_cost  packaging    cm0     cm  refund
+is_night                                                                                                  
+False     144383  575.30     11.73         15.00       138.99       34.81        7.0  97.17  97.17   10.42
+True       29343  475.08     10.84         11.58       113.71       58.00        7.0  48.71 -21.52   12.92 
+
+                            n     gmv  discount  delivery_fee  net_revenue  rider_cost  packaging    cm0     cm  refund
+is_night grp                                                                                                           
+False    control        71512  574.03     11.69          15.0       138.72       34.81        7.0  96.90  96.90   10.44
+         free_delivery  72871  576.54     11.76          15.0       139.25       34.81        7.0  97.44  97.44   10.39
+True     control        13589  474.54     10.97          25.0       126.99       58.00        7.0  61.99  -8.31   12.98
+         free_delivery  15754  475.54     10.73           0.0       102.26       58.00        7.0  37.26 -32.91   12.86 
+
+store cost 2060800.0 per night order 70.23140101557442 night total CM -631513.4295999999 day total 14030313.759200001
+if refunds fully deducted: night -34.43791396926014 day 86.75904371844331
+break-even orders per store-night 47.21859240663862 actual 32.74888392857143
+            orders  cm_per_order
+week                            
+2026-09-28    3946        -18.96
+2026-10-05    3766        -19.09
+2026-10-12    3791        -19.42
+2026-10-19    3560        -23.82
+2026-10-26    3538        -23.72
+2026-11-02    3637        -21.40
+2026-11-09    3567        -23.60
+2026-11-16    3538        -22.73
+               city     n         c  per_order
+store_id                                      
+SHYD02    Hyderabad  1240   61779.4      -54.0
+SHYD00    Hyderabad  1260   60986.5      -53.8
+SGUR00     Gurugram  1269   61383.4      -53.1
+SHYD01    Hyderabad  1263   62729.8      -52.3
+SGUR01     Gurugram  1340   61363.2      -50.3
+SGUR03     Gurugram  1322   62508.3      -50.1
+SGUR02     Gurugram  1308   64565.2      -49.1
+SHYD03    Hyderabad  1298   65808.0      -48.5
+SMUM03       Mumbai  2245  102739.1      -11.6
+SMUM00       Mumbai  2169  106967.3      -10.1
+SMUM01       Mumbai  2248  106810.3       -9.8
+SMUM02       Mumbai  2311  114261.8       -6.3
+SBEN02    Bengaluru  2494  121944.4       -2.7
+SBEN00    Bengaluru  2517  122847.4       -2.4
+SBEN03    Bengaluru  2471  123155.9       -2.3
+SBEN01    Bengaluru  2588  129436.6        0.2
+mechanical scenario everyone pays 25 -8.099493221551986
+
+== EXPERIMENT
+experiment_group
+free_delivery    21098
+control          20902
+Name: count, dtype: int64 SRM p 0.33887923920748797
+BALANCE
+    metric   control      free     diff       lo      hi  lift_pct      p
+pre_orders    3.4141    3.4076  -0.0065  -0.0648  0.0517   -0.1918 0.8257
+   pre_gmv 1972.9106 1961.7794 -11.1312 -46.1879 23.9255   -0.5642 0.5337
+    tenure  256.5688  253.6172  -2.9516  -5.1614 -0.7419   -1.1504 0.0088
+experiment_group  control  free_delivery
+city                                    
+Bengaluru            7119           7255
+Gurugram             3798           3729
+Hyderabad            3731           3727
+Mumbai               6254           6387 city p 0.4924894781041237
+EFFECTS
+      metric  control     free     diff       lo       hi  lift_pct      p
+   converted   0.2118   0.2153   0.0035  -0.0043   0.0114    1.6675 0.3773
+night_orders   0.6501   0.7467   0.0966   0.0670   0.1262   14.8550 0.0000
+  day_orders   3.4213   3.4539   0.0326  -0.0260   0.0912    0.9537 0.2752
+      orders   4.0714   4.2006   0.1292   0.0635   0.1949    3.1735 0.0001
+    night_cm  40.2984  27.8211 -12.4774 -14.1554 -10.7993  -30.9625 0.0000
+    total_cm 371.8357 364.3706  -7.4650 -13.7720  -1.1580   -2.0076 0.0204
+night_gmv/night_orders: control 474.54 free 475.54 diff 0.99 [-4.21,6.19] p=0.71
+night_cm/night_orders: control 61.99 free 37.26 diff -24.73 [-25.87,-23.59] p=0
+CUPED on night_orders (covariate pre_orders)
+{'metric': 'night_adj', 'control': np.float64(0.6501154279118797), 'free': np.float64(0.7467194675223192), 'diff': np.float64(0.09660403961043951), 'lo': np.float64(0.06698870610359933), 'hi': np.float64(0.12621937311727968), 'lift_pct': np.float64(14.859521165452755), 'p': np.float64(1.6391025435462066e-10)}
+incremental night orders 2037.574681848628 incremental night CM (free arm) -263247.9042148694
+NOVELTY weekly night orders per user
+      week  control  free   lift     lo     hi
+2026-09-28    0.079 0.108 36.573 28.016 45.131
+2026-10-05    0.079 0.100 27.188 18.898 35.478
+2026-10-12    0.085 0.095 12.047  4.291 19.802
+2026-10-19    0.079 0.090 14.423  6.471 22.376
+2026-10-26    0.080 0.088 10.191  2.313 18.068
+2026-11-02    0.081 0.092 12.509  4.678 20.341
+2026-11-09    0.082 0.088  7.467 -0.373 15.307
+2026-11-16    0.084 0.084 -0.029 -7.498  7.440
+lift trend pp/week -4.25794797681422 p 0.0021533145059901963
+
+== HABIT
+            pre_day_wk  post_day_wk
+night_user                         
+False           0.4249       0.4297
+True            0.4317       0.4299 DiD -0.006625701425633512
+ITT day orders {'metric': 'day_orders', 'control': np.float64(3.421299397186872), 'free': np.float64(3.4539292823964356), 'diff': np.float64(0.03262988520956345), 'lo': np.float64(-0.025976934204082834), 'hi': np.float64(0.09123670462320974), 'lift_pct': np.float64(0.9537278507807013), 'p': np.float64(0.2751700305902763)}
+
+== FORECAST (night orders by city, weekday mean x recent level)
+14-day backtest WAPE 0.07945109078114004
+city        Bengaluru  Gurugram  Hyderabad  Mumbai
+2026-11-23     1211.0     642.0      613.0  1104.0
+2026-11-30     1211.0     642.0      613.0  1104.0
+2026-12-07     1211.0     642.0      613.0  1104.0
+2026-12-14     1211.0     642.0      613.0  1104.0
+city        Bengaluru  Gurugram  Hyderabad  Mumbai
+night_date                                        
+2026-10-04       1387       642        697    1220
+2026-10-11       1302       687        649    1128
+2026-10-18       1316       686        656    1133
+2026-10-25       1221       657        608    1074
+2026-11-01       1230       632        614    1062
+2026-11-08       1217       654        629    1137
+2026-11-15       1174       662        623    1108
+2026-11-22       1223       619        585    1111
+
+== SCENARIOS (demand at control-arm rate, 25 rupee fee; total per 8 weeks)
+actual (half free): orders 29343 per_order -21.52 total -631513
+everyone free: orders 31362 per_order -28.45 total -892316
+everyone pays: orders 27305 per_order -13.49 total -368266
+Bengaluru 4 stores: orders 9371 per_order 7.01 total 65648
+Bengaluru 2 stores: orders 9371 per_order 34.50 total 323248
+Gurugram 4 stores: orders 4875 per_order -43.69 total -213009
+Gurugram 2 stores: orders 4875 per_order 9.15 total 44591
+Hyderabad 4 stores: orders 4710 per_order -47.41 total -223276
+Hyderabad 2 stores: orders 4710 per_order 7.29 total 34324
+Mumbai 4 stores: orders 8350 per_order 0.28 total 2372
+Mumbai 2 stores: orders 8350 per_order 31.13 total 259972
